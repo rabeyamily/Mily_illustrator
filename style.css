@@ -1,0 +1,147 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #ede7f6;
+  overflow: hidden;
+}
+
+.container {
+  width: 90%;
+  max-width: 900px;
+  padding: 2rem;
+  text-align: center;
+}
+
+.container svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+#_17n2rk {
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#_17n2rk path,
+#_17n2rk polygon {
+  transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+#_17n2rk:hover path:not(.cls-1),
+#_17n2rk:hover polygon:not(.cls-1) {
+  fill: #7b2d8e;
+}
+
+#_17n2rk:hover .cls-1 {
+  fill: #e8d5f0;
+}
+
+/* Cats */
+.cats-group path {
+  fill: #4a0e6b;
+}
+
+.cats-left {
+  transform: translateX(-120%);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.5s ease;
+}
+
+.cats-right {
+  transform: translateX(120%);
+  opacity: 0;
+  transition: transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.1s, opacity 0.5s ease 0.1s;
+}
+
+.cats-left.slide-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+.cats-right.slide-in {
+  transform: translateX(0);
+  opacity: 1;
+}
+
+/* Button */
+#surprise-btn {
+  margin-top: 0.5rem;
+  padding: 0.85rem 2.5rem;
+  font-size: 1.15rem;
+  font-weight: 700;
+  font-family: 'Segoe UI', system-ui, sans-serif;
+  color: #fff;
+  background: #4a0e6b;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.3s ease, opacity 0.4s ease;
+  letter-spacing: 0.02em;
+}
+
+#surprise-btn:hover {
+  background: #7b2d8e;
+  transform: scale(1.05);
+}
+
+#surprise-btn:active {
+  transform: scale(0.97);
+}
+
+#surprise-btn.hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.8);
+}
+
+/* Ribbons */
+.ribbons {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 999;
+}
+
+.ribbon {
+  position: absolute;
+  top: -60px;
+  border-radius: 3px;
+  background: var(--color);
+  opacity: 0.9;
+  animation: ribbonFall linear forwards;
+}
+
+@keyframes ribbonFall {
+  0% {
+    transform: translateY(0) translateX(0) rotate(0deg) scaleY(1);
+    opacity: 1;
+  }
+  25% {
+    transform: translateY(25vh) translateX(calc(var(--drift) * 0.4)) rotate(calc(var(--spin) * 0.3)) scaleY(0.6);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translateY(50vh) translateX(var(--drift)) rotate(calc(var(--spin) * 0.6)) scaleY(1.2);
+    opacity: 0.8;
+  }
+  75% {
+    transform: translateY(75vh) translateX(calc(var(--drift) * 0.7)) rotate(calc(var(--spin) * 0.85)) scaleY(0.5);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(105vh) translateX(calc(var(--drift) * 1.2)) rotate(var(--spin)) scaleY(1);
+    opacity: 0;
+  }
+}
